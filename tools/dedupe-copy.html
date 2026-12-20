@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>dedupe-copy — find duplicate files by content hash</title>
+  <meta name="description" content="Find byte-for-byte duplicate files in a folder by SHA-256 hash. Read-only: it reports what is safe to remove, and deletes nothing.">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 26'%3E%3Cpath d='M11 1 L21 11 L15 11 L19 19 L13 19 L13 25 L9 25 L9 19 L3 19 L7 11 L1 11 Z' fill='%231e3a2c'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <svg width="20" height="24" viewBox="0 0 22 26" aria-hidden="true">
+      <path d="M11 1 L21 11 L15 11 L19 19 L13 19 L13 25 L9 25 L9 19 L3 19 L7 11 L1 11 Z" fill="currentColor"/>
+    </svg>
+    <a class="wordmark" href="/">KastamonuAyisi</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/#tools">Tools</a>
+      <a href="https://github.com/KastamonuAyisi">GitHub</a>
+      <a href="https://github.com/sponsors/KastamonuAyisi">Sponsor</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <article>
+    <a class="back" href="/#tools">&larr; all tools</a>
+    <h1>dedupe-copy</h1>
+
+    <p>
+      <code>dedupe-copy</code> walks one or more folders, hashes every file with SHA-256, and
+      groups the ones that are byte-for-byte identical. For each group it keeps the shallowest
+      path and marks the rest as removable — then prints a report and stops. It never deletes,
+      moves, or rewrites anything.
+    </p>
+
+    <h2>Why it exists</h2>
+    <p>
+      Duplicate files hide in downloads, backups, and photo dumps. The dangerous part of
+      cleaning them is not finding them — it is deleting the wrong copy. <code>dedupe-copy</code>
+      separates the two: it finds and reports, and leaves the deletion to you.
+    </p>
+    <p>
+      Matching is exact, not a guess. Files are bucketed by size first so only plausible
+      candidates are hashed, then streamed through SHA-256 in 64&nbsp;KiB chunks, so a large
+      file never has to fit in memory.
+    </p>
+
+    <h2>Install</h2>
+    <pre><code>git clone https://github.com/KastamonuAyisi/dedupe-copy.git
+cd dedupe-copy
+cargo install --path .</code></pre>
+    <p>Zero dependencies — the SHA-256 is implemented in the source, so the build works offline.</p>
+
+    <h2>Usage</h2>
+    <pre><code>dedupe-copy ./downloads</code></pre>
+    <pre><code>dedupe-copy &mdash; duplicate report (SHA-256)
+Scanned 3 file(s), hashed 2 candidate(s).
+
+Group 1 &mdash; 11 B &mdash; sha256:b94d27b9&hellip;
+  KEEP       ./downloads/a/one.txt
+  REMOVABLE  ./downloads/b/copy.txt
+
+Summary: 1 duplicate group(s), 1 removable copy(ies), 11 B reclaimable.
+Reminder: dedupe-copy never deletes files. Review the list, then remove copies yourself.</code></pre>
+
+    <p>
+      <code>--delete-on-confirm</code> adds an interactive <code>yes</code> prompt and prints a
+      removal plan — still a dry run. Nothing is deleted; you apply the removal yourself.
+    </p>
+    <pre><code>dedupe-copy --delete-on-confirm ./fotograflar</code></pre>
+
+    <h2>What it will never do</h2>
+    <ul>
+      <li>No network access — no sockets, no HTTP client, no URLs.</li>
+      <li>No file deletion — there is no remove, rename, or write call in the code.</li>
+      <li>No external commands — <code>std::process::Command</code> is never used.</li>
+      <li>No credentials — nothing is stored or read.</li>
+    </ul>
+
+    <p>
+      <a href="https://github.com/KastamonuAyisi/dedupe-copy">Source on GitHub</a>. Free,
+      MIT-licensed. If it reclaims some disk space for you,
+      <a href="https://github.com/sponsors/KastamonuAyisi">sponsoring the work</a> is welcome
+      but never required.
+    </p>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="row">
+      <span>MIT-licensed, free for personal and commercial use.</span>
+      <a href="https://github.com/sponsors/KastamonuAyisi">Sponsor the work</a>
+      <a href="https://github.com/KastamonuAyisi">github.com/KastamonuAyisi</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

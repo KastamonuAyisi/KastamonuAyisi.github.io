@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KastamonuAyisi — small Rust tools, kept simple</title>
+  <meta name="description" content="Small, offline, standard-library-only Rust command-line tools. Free and MIT-licensed.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 26'%3E%3Cpath d='M11 1 L21 11 L15 11 L19 19 L13 19 L13 25 L9 25 L9 19 L3 19 L7 11 L1 11 Z' fill='%231e3a2c'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <svg width="20" height="24" viewBox="0 0 22 26" aria-hidden="true">
+      <path d="M11 1 L21 11 L15 11 L19 19 L13 19 L13 25 L9 25 L9 19 L3 19 L7 11 L1 11 Z" fill="currentColor"/>
+    </svg>
+    <a class="wordmark" href="/">KastamonuAyisi</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/#tools">Tools</a>
+      <a href="https://github.com/KastamonuAyisi">GitHub</a>
+      <a href="https://github.com/sponsors/KastamonuAyisi">Sponsor</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <h1>Small Rust tools, kept simple.</h1>
+    <p class="lede">
+      Offline, standard-library-only command-line tools for the small jobs that eat a morning.
+      Free to use, free to modify, MIT-licensed. No telemetry, no accounts, no dependencies.
+    </p>
+    <div class="term" aria-label="Example of yt-timestamps output">
+      <div class="ln"><span class="prompt">$</span> yt-timestamps metin.txt --format md --url https://youtu.be/dQw4w9WgXcQ</div>
+      <div class="ln">1. <span class="dim">[00:00](https://youtu.be/dQw4w9WgXcQ?t=0)</span> Giris</div>
+      <div class="ln">2. <span class="dim">[01:12](https://youtu.be/dQw4w9WgXcQ?t=72)</span> Neden Rust?</div>
+      <div class="ln">3. <span class="dim">[03:45](https://youtu.be/dQw4w9WgXcQ?t=225)</span> Kurulum ve ilk proje</div>
+      <div class="ln">4. <span class="dim">[12:34](https://youtu.be/dQw4w9WgXcQ?t=754)</span> Bolum adi</div>
+    </div>
+  </section>
+
+  <section id="tools">
+    <h2>Tools</h2>
+
+    <a class="tool" href="/tools/yt-timestamps.html">
+      <span class="name">yt-timestamps</span>
+      <span class="desc">Pull chapter timestamps out of a YouTube description and get a sorted, clickable table of contents.</span>
+    </a>
+
+    <a class="tool" href="/tools/dedupe-copy.html">
+      <span class="name">dedupe-copy</span>
+      <span class="desc">Find byte-for-byte duplicate files by SHA-256 hash — and see which copies are safe to remove.</span>
+    </a>
+
+    <a class="tool" href="https://github.com/KastamonuAyisi/agent-pixel">
+      <span class="name">agent-pixel</span>
+      <span class="desc">A pixel-art live dashboard for AI coding agents. Ships as an npm package and a PWA.</span>
+    </a>
+
+    <a class="tool" href="https://github.com/KastamonuAyisi/local-rag">
+      <span class="name">local-rag</span>
+      <span class="desc">Semantic search over your own notes with Ollama embeddings and SQLite. Nothing leaves your machine.</span>
+    </a>
+
+    <a class="tool" href="https://github.com/KastamonuAyisi/ahk-tools">
+      <span class="name">ahk-tools</span>
+      <span class="desc">Small AutoHotkey utilities for Windows — an admin-terminal hotkey and a media-keys helper.</span>
+    </a>
+
+    <a class="tool" href="https://github.com/KastamonuAyisi/bilsem-ogretmen">
+      <span class="name">bilsem-ogretmen</span>
+      <span class="desc">An Android study coach that guides a child toward the answer with hints, not solutions.</span>
+    </a>
+  </section>
+
+  <section>
+    <h2>Why these exist</h2>
+    <p>
+      Every tool here starts as a real job: a description that needed chapters, a downloads
+      folder that needed cleaning, a dashboard that needed to be glanceable. They are written
+      against the Rust standard library on purpose — a single binary, no dependency tree, no
+      build surprises. If a tool saves you time, that is enough.
+    </p>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="row">
+      <span>MIT-licensed, free for personal and commercial use.</span>
+      <a href="https://github.com/sponsors/KastamonuAyisi">Sponsor the work</a>
+      <a href="https://github.com/KastamonuAyisi">github.com/KastamonuAyisi</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

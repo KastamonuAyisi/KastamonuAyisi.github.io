@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>yt-timestamps — chapter timestamps from a YouTube description</title>
+  <meta name="description" content="Extract chapter timestamps from a YouTube description and get a sorted, clickable table of contents. Offline, std-only Rust.">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 26'%3E%3Cpath d='M11 1 L21 11 L15 11 L19 19 L13 19 L13 25 L9 25 L9 19 L3 19 L7 11 L1 11 Z' fill='%231e3a2c'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <svg width="20" height="24" viewBox="0 0 22 26" aria-hidden="true">
+      <path d="M11 1 L21 11 L15 11 L19 19 L13 19 L13 25 L9 25 L9 19 L3 19 L7 11 L1 11 Z" fill="currentColor"/>
+    </svg>
+    <a class="wordmark" href="/">KastamonuAyisi</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/#tools">Tools</a>
+      <a href="https://github.com/KastamonuAyisi">GitHub</a>
+      <a href="https://github.com/sponsors/KastamonuAyisi">Sponsor</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <article>
+    <a class="back" href="/#tools">&larr; all tools</a>
+    <h1>yt-timestamps</h1>
+
+    <p>
+      <code>yt-timestamps</code> turns the chapter block of a YouTube description into a clean,
+      sorted, clickable table of contents. Feed it a description file or pipe one in, and it
+      finds every line that looks like <code>12:34 - Chapter name</code>, normalises the times,
+      sorts them, and prints them in whatever shape you need.
+    </p>
+
+    <h2>Why it exists</h2>
+    <p>
+      Chapter timestamps are already in the description — the job is just extracting them.
+      Doing it by hand means copying each line, reordering by time, and rebuilding links so
+      they jump to the right second. <code>yt-timestamps</code> does that in one pass and
+      never touches the network: even with <code>--url</code>, the URL is only used to build
+      the links, while the description itself still comes from a file or a pipe.
+    </p>
+
+    <h2>Install</h2>
+    <pre><code>git clone https://github.com/KastamonuAyisi/yt-timestamps.git
+cd yt-timestamps
+cargo install --path .</code></pre>
+    <p>It needs only a stable Rust toolchain — there are no crates to download.</p>
+
+    <h2>Usage</h2>
+    <pre><code>yt-timestamps metin.txt
+cat metin.txt | yt-timestamps
+yt-timestamps --url https://youtube.com/watch?v=dQw4w9WgXcQ metin.txt</code></pre>
+
+    <p>Given a description like this:</p>
+    <pre><code>Bolumler:
+0:00 Giris
+1:12 - Neden Rust?
+03:45 Kurulum ve ilk proje
+12:34 Bolum adi
+1:02:03 Uzun bolum: saatlik zaman damgasi</code></pre>
+
+    <p>the default output is an ordered table:</p>
+    <pre><code>1  00:00    Giris
+2  01:12    Neden Rust?
+3  03:45    Kurulum ve ilk proje
+4  12:34    Bolum adi
+5  1:02:03  Uzun bolum: saatlik zaman damgasi</code></pre>
+
+    <p>Add <code>--format md --url</code> and the same chapters become clickable links:</p>
+    <pre><code>1. [00:00](https://youtu.be/dQw4w9WgXcQ?t=0) Giris
+2. [01:12](https://youtu.be/dQw4w9WgXcQ?t=72) Neden Rust?
+3. [03:45](https://youtu.be/dQw4w9WgXcQ?t=225) Kurulum ve ilk proje</code></pre>
+
+    <h3>Output formats</h3>
+    <ul>
+      <li><code>table</code> — the default, numbered and aligned</li>
+      <li><code>md</code> — a Markdown chapter list</li>
+      <li><code>json</code> and <code>csv</code> — for scripting</li>
+      <li><code>urls</code> — one timestamped link per line, with titles</li>
+    </ul>
+
+    <h3>Pipe with yt-dlp</h3>
+    <pre><code>yt-dlp --skip-download --get-description 'https://youtube.com/watch?v=dQw4w9WgXcQ' \
+    | yt-timestamps --url 'https://youtube.com/watch?v=dQw4w9WgXcQ'</code></pre>
+
+    <h2>When it helps, when it doesn&rsquo;t</h2>
+    <p>
+      It helps when a video has a real chapter block and you want those chapters as Markdown
+      for a post, as JSON for a script, or as links for a pinned comment. It does not help
+      when there are no timestamps to find — and it will not fetch a description for you;
+      that part is <code>yt-dlp</code>&rsquo;s job.
+    </p>
+
+    <p>
+      <a href="https://github.com/KastamonuAyisi/yt-timestamps">Source on GitHub</a>. Free,
+      MIT-licensed. If it saves you a few minutes,
+      <a href="https://github.com/sponsors/KastamonuAyisi">sponsoring the work</a> is welcome
+      but never required.
+    </p>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="row">
+      <span>MIT-licensed, free for personal and commercial use.</span>
+      <a href="https://github.com/sponsors/KastamonuAyisi">Sponsor the work</a>
+      <a href="https://github.com/KastamonuAyisi">github.com/KastamonuAyisi</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
