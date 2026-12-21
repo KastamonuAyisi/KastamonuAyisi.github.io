@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>textify &mdash; KastamonuAyisi</title>
+  <meta name="description" content="Merge, clean and summarize plain text files — on a single line or line by line.">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 26'%3E%3Cpath d='M11 1 L21 11 L15 11 L19 19 L13 19 L13 25 L9 25 L9 19 L3 19 L7 11 L1 11 Z' fill='%231e3a2c'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <svg width="20" height="24" viewBox="0 0 22 26" aria-hidden="true">
+      <path d="M11 1 L21 11 L15 11 L19 19 L13 19 L13 25 L9 25 L9 19 L3 19 L7 11 L1 11 Z" fill="currentColor"/>
+    </svg>
+    <a class="wordmark" href="/">KastamonuAyisi</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/#tools">Tools</a>
+      <a href="https://github.com/KastamonuAyisi">GitHub</a>
+      <a href="https://github.com/sponsors/KastamonuAyisi">Sponsor</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <article>
+    <a class="back" href="/#tools">&larr; all tools</a>
+    <h1>textify</h1>
+
+<p><strong>Merge, clean and summarize plain text files — on a single line or line by line.</strong></p>
+<p><code>textify</code> is a small, dependency-free Rust command line tool that takes one or more
+text files, removes noisy whitespace and blank lines, reports word / character / line
+statistics and can merge many files into one clean output.</p>
+<p>It is <strong>100% offline and local</strong>: it makes no network requests, deletes no files and
+runs no external commands. It only reads the files you pass in and writes the result
+to stdout or to the output path you choose.</p>
+<h2>What it does</h2>
+<ul>
+<li>Collapses runs of spaces/tabs inside a line to a single space and trims line ends.</li>
+<li>Drops blank (or whitespace-only) lines — optionally keeps them with <code>--keep-blank</code>.</li>
+<li>Joins every cleaned line of every input file into <strong>one single line</strong> (default),
+or keeps line breaks with <code>--lines</code>.</li>
+<li>Accepts many files at once (globs are expanded by your shell).</li>
+<li>Prints a fixed-width statistics table (lines, words, chars, bytes) with <code>--stats</code>,
+with a per-file row and a <code>TOTAL</code> row.</li>
+<li>Reads from stdin with <code>-</code> and writes to a file with <code>--output</code> (it refuses to
+overwrite an existing file unless <code>--force</code> is given).</li>
+<li>Tolerates non UTF-8 input (lossy decoding) and strips a leading UTF-8 BOM.</li>
+<li>Built purely on the Rust standard library — zero third-party dependencies.</li>
+</ul>
+<h2>Installation</h2>
+<h3>With Cargo (recommended)</h3>
+<pre><code class="language-sh"># from a local clone / extracted folder
+cargo install --path .
+
+# or directly from a git repository
+cargo install --git https://github.com/KastamonuAyisi/textify.git
+</code></pre>
+<p>This installs the <code>textify</code> binary into <code>~/.cargo/bin</code>.</p>
+<h3>From source with git clone</h3>
+<pre><code class="language-sh">git clone https://github.com/KastamonuAyisi/textify.git
+cd textify
+cargo build --release
+# binary is at ./target/release/textify
+./target/release/textify --help
+</code></pre>
+<h2>Usage</h2>
+<pre><code>textify [OPTIONS] &lt;FILE&gt;...
+</code></pre>
+<h3>Examples</h3>
+<pre><code class="language-sh"># Merge two files into one clean single line
+textify a.txt b.txt
+
+# Statistics for every markdown file (lines, words, chars, bytes)
+textify --stats *.md
+
+# Keep one cleaned line per input line, write to a new file
+textify --lines --output clean.txt raw.txt
+
+# Join files with a custom separator
+textify --separator &quot; | &quot; a.txt b.txt
+
+# Collapse everything into one line with no separator at all
+textify --separator &quot;&quot; a.txt b.txt
+
+# Drop blank lines but keep the original inner spacing
+textify --no-collapse a.txt
+
+# Keep blank lines as-is, only trim line ends
+textify --no-collapse --keep-blank a.txt
+
+# Read from stdin
+cat notes.txt | textify -
+
+# Overwrite an existing output file
+textify -o clean.txt --force raw.txt
+</code></pre>
+<h3>Options</h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-s</code>, <code>--stats</code></td>
+<td>Print a lines / words / chars / bytes table per file plus <code>TOTAL</code> instead of the merged text.</td>
+</tr>
+<tr>
+<td><code>-n</code>, <code>--lines</code></td>
+<td>Keep one cleaned line per input line instead of joining into one line.</td>
+</tr>
+<tr>
+<td><code>-1</code>, <code>--single-line</code></td>
+<td>Explicitly select the default single-line mode.</td>
+</tr>
+<tr>
+<td><code>-o</code>, <code>--output &lt;PATH&gt;</code></td>
+<td>Write the result to <code>PATH</code> instead of stdout.</td>
+</tr>
+<tr>
+<td><code>-f</code>, <code>--force</code></td>
+<td>Allow overwriting an existing <code>--output</code> file.</td>
+</tr>
+<tr>
+<td><code>-q</code>, <code>--quiet</code></td>
+<td>Do not print the one-line summary on stderr.</td>
+</tr>
+<tr>
+<td><code>--keep-blank</code></td>
+<td>Keep blank / whitespace-only lines.</td>
+</tr>
+<tr>
+<td><code>--no-collapse</code></td>
+<td>Do not collapse inner whitespace runs.</td>
+</tr>
+<tr>
+<td><code>--no-trim</code></td>
+<td>Do not trim leading and trailing whitespace.</td>
+</tr>
+<tr>
+<td><code>--separator &lt;SEP&gt;</code></td>
+<td>Separator for single-line mode (default: one space). <code>\n</code> and <code>\t</code> are expanded.</td>
+</tr>
+<tr>
+<td><code>--</code></td>
+<td>Treat all following arguments as file names.</td>
+</tr>
+<tr>
+<td><code>-h</code>, <code>--help</code></td>
+<td>Show help.</td>
+</tr>
+<tr>
+<td><code>-V</code>, <code>--version</code></td>
+<td>Show version.</td>
+</tr>
+</tbody>
+</table>
+<p>Text is read as UTF-8; invalid byte sequences are replaced lossily and a leading BOM
+is removed. Statistics are computed on the cleaned text.</p>
+<h2>Exit codes</h2>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code></td>
+<td>Success</td>
+</tr>
+<tr>
+<td><code>1</code></td>
+<td>Input/output error (missing file, write error, refusing to overwrite)</td>
+</tr>
+<tr>
+<td><code>2</code></td>
+<td>Invalid command line (unknown option, missing value, no input files)</td>
+</tr>
+</tbody>
+</table>
+<h2>Development</h2>
+<pre><code class="language-sh">cargo test              # run the unit tests
+cargo build --release   # optimized build at target/release/textify
+</code></pre>
+<h2>License</h2>
+<p>MIT License — see <a href="LICENSE">LICENSE</a>.</p>
+<p>This tool is <strong>free and open source</strong>. There is no paid tier and nothing is locked
+behind a paywall. If it saves you time and you would like to support its development,
+a <strong>voluntary donation</strong> via <a href="https://github.com/sponsors">GitHub Sponsors</a> is very
+welcome — but it is entirely optional and never required to use <code>textify</code>.</p>
+
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="row">
+      <span>MIT-licensed, free for personal and commercial use.</span>
+      <a href="https://github.com/sponsors/KastamonuAyisi">Sponsor the work</a>
+      <a href="https://github.com/KastamonuAyisi">github.com/KastamonuAyisi</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
