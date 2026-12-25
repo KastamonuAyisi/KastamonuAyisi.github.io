@@ -4,11 +4,12 @@
   --paper: #f3f2e9;
   --ink: #22311f;
   --pine: #1e3a2c;
-  --moss: #5e7563;
-  --honey: #a96f24;
+  --moss: #5b7260;
+  --honey: #8d5d1e;
   --line: #ddd9c9;
   --term-bg: #1b2a22;
   --term-ink: #d7e2d6;
+  --term-prompt: #bd8641;
   --term-dim: #7f9484;
   --mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
   --serif: "Charter", "Iowan Old Style", Georgia, "Times New Roman", serif;
@@ -95,7 +96,7 @@ a:hover { color: var(--pine); }
   overflow-x: auto;
 }
 .term .ln { white-space: pre; }
-.term .prompt { color: var(--honey); }
+.term .prompt { color: var(--term-prompt); }
 .term .dim { color: var(--term-dim); }
 
 /* ---- section headings ---- */
