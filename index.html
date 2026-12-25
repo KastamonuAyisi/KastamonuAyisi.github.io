@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>KastamonuAyisi — small Rust tools, kept simple</title>
-  <meta name="description" content="Small, offline, standard-library-only Rust command-line tools. Free and MIT-licensed.">
+  <title>KastamonuAyisi — small open-source tools, kept simple</title>
+  <meta name="description" content="Small open-source command-line tools, local search, and lightweight dashboards. See each project for requirements and licensing.">
   <link rel="stylesheet" href="style.css">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 26'%3E%3Cpath d='M11 1 L21 11 L15 11 L19 19 L13 19 L13 25 L9 25 L9 19 L3 19 L7 11 L1 11 Z' fill='%231e3a2c'/%3E%3C/svg%3E">
 </head>
@@ -27,10 +27,10 @@
 <main class="wrap">
 
   <section class="hero">
-    <h1>Small Rust tools, kept simple.</h1>
+    <h1>Small open-source tools, kept simple.</h1>
     <p class="lede">
-      Offline, standard-library-only command-line tools for the small jobs that eat a morning.
-      Free to use, free to modify, MIT-licensed. No telemetry, no accounts, no dependencies.
+      Small open-source tools for the jobs that eat a morning — from command-line utilities
+      to local search and coding dashboards. Each project documents its requirements and data handling.
     </p>
     <div class="term" aria-label="Example of yt-timestamps output">
       <div class="ln"><span class="prompt">$</span> yt-timestamps metin.txt --format md --url https://youtu.be/dQw4w9WgXcQ</div>
@@ -51,17 +51,27 @@
 
     <a class="tool" href="/tools/dedupe-copy.html">
       <span class="name">dedupe-copy</span>
-      <span class="desc">Find byte-for-byte duplicate files by SHA-256 hash — and see which copies are safe to remove.</span>
+      <span class="desc">Find byte-for-byte duplicate files by SHA-256 hash — and review a removal plan without deleting anything.</span>
     </a>
 
     <a class="tool" href="https://github.com/KastamonuAyisi/agent-pixel">
       <span class="name">agent-pixel</span>
-      <span class="desc">A pixel-art live dashboard for AI coding agents. Ships as an npm package and a PWA.</span>
+      <span class="desc">A pixel-art live dashboard for OpenCode agents. Runs on Node.js, installs from GitHub, and includes a PWA.</span>
     </a>
 
     <a class="tool" href="https://github.com/KastamonuAyisi/local-rag">
       <span class="name">local-rag</span>
-      <span class="desc">Semantic search over your own notes with Ollama embeddings and SQLite. Nothing leaves your machine.</span>
+      <span class="desc">Semantic search over Markdown and text notes using a locally configured Ollama server and SQLite.</span>
+    </a>
+
+    <a class="tool" href="https://github.com/KastamonuAyisi/csvlens-offline">
+      <span class="name">CSV Lens</span>
+      <span class="desc">Offline Python CLI for CSV validation and cleaning, with typed column allowlists, exact decimal totals, and local reports.</span>
+    </a>
+
+    <a class="tool" href="https://github.com/KastamonuAyisi/loglens-offline">
+      <span class="name">LogLens</span>
+      <span class="desc">Offline Python CLI for first-pass analysis of authorized, redacted logs, with severity counts, problem signatures, and timestamp coverage.</span>
     </a>
 
     <a class="tool" href="https://github.com/KastamonuAyisi/ahk-tools">
@@ -71,7 +81,7 @@
 
     <a class="tool" href="https://github.com/KastamonuAyisi/bilsem-ogretmen">
       <span class="name">bilsem-ogretmen</span>
-      <span class="desc">An Android study coach that guides a child toward the answer with hints, not solutions.</span>
+      <span class="desc">An Android study-coach experiment that aims to provide hints, not answers; its server uses an external vision API.</span>
     </a>
         <a class="tool" href="/tools/textify.html">
       <span class="name">textify</span>
@@ -84,9 +94,9 @@
     <h2>Why these exist</h2>
     <p>
       Every tool here starts as a real job: a description that needed chapters, a downloads
-      folder that needed cleaning, a dashboard that needed to be glanceable. They are written
-      against the Rust standard library on purpose — a single binary, no dependency tree, no
-      build surprises. If a tool saves you time, that is enough.
+      folder that needed cleaning, a dashboard that needed to be glanceable. Several command-line
+      tools use only the Rust or Python standard library; other projects have their own runtime
+      and service requirements. If a tool saves you time, that is enough.
     </p>
   </section>
 
@@ -95,7 +105,7 @@
 <footer class="site-foot">
   <div class="wrap">
     <div class="row">
-      <span>MIT-licensed, free for personal and commercial use.</span>
+      <span>Open source. Check each project for its license and requirements.</span>
       <a href="https://github.com/sponsors/KastamonuAyisi">Sponsor the work</a>
       <a href="https://github.com/KastamonuAyisi">github.com/KastamonuAyisi</a>
     </div>
