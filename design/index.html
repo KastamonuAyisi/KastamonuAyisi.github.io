@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Selected original personal design concepts by Aliefe Doğan: responsive web interfaces, mobile UI/UX, and dashboards.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Aliefe Doğan — Selected design work</title>
+<style>
+:root{color-scheme:light;--ink:#192b27;--quiet:#445751;--paper:#f5f3ee;--white:#fff;--line:#c4cec4;--accent:#0e594b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6}
+a{color:var(--accent);text-underline-offset:.2em}
+a:focus-visible{outline:3px solid #0e594b;outline-offset:4px}
+.wrap{width:min(1120px,calc(100% - 40px));margin-inline:auto}
+header{border-bottom:1px solid var(--line)}
+nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;padding:22px 0}
+.brand{font-weight:750;letter-spacing:-.04em;font-size:1.2rem}
+nav a{font-size:.9rem}
+.hero{padding:72px 0 52px}
+.kicker,.index,.tag{font-size:.74rem;font-weight:760;text-transform:uppercase;letter-spacing:.13em}
+.kicker,.index{color:var(--accent)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(2.8rem,8.4vw,6.8rem);letter-spacing:-.085em;line-height:.96;font-weight:780;max-width:850px;margin:20px 0 28px}
+h1 em{font-family:Georgia,serif;font-weight:400;letter-spacing:-.07em;color:var(--accent)}
+.intro{max-width:680px;font-size:clamp(1rem,2.2vw,1.25rem);color:var(--quiet)}
+.notice{border-left:3px solid var(--accent);padding:8px 16px;font-size:.88rem;color:var(--quiet);margin-top:24px;max-width:720px}
+.collection{border-top:1px solid var(--line);padding:30px 0 72px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+.section-head h2{font-size:1rem}
+article{background:var(--white);border:1px solid var(--line);overflow:hidden;border-radius:12px;margin-top:18px}
+figure{margin:0;min-width:0}
+figure img{display:block;width:100%;height:auto}
+figure a{display:block}
+.detail{padding:28px;display:flex;gap:22px;align-items:flex-start;justify-content:space-between}
+.detail h3{font-size:clamp(1.6rem,4vw,2.65rem);letter-spacing:-.065em;line-height:1.1;margin:7px 0 12px}
+.detail p{color:var(--quiet);max-width:670px}
+.tag{color:var(--accent);display:block;margin-top:16px}
+.view{flex-shrink:0;font-weight:700;font-size:.9rem;padding-top:8px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.duo article{display:flex;flex-direction:column}
+.duo figure{background:#e0e7e1}
+.duo .detail{display:block;flex:1}
+.duo .view{display:inline-block;margin-top:8px}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--quiet);font-size:.86rem}
+.skip{position:absolute;left:-10000px;top:8px;background:white;padding:9px;z-index:2}
+.skip:focus{left:8px}
+@media(max-width:720px){.wrap{width:calc(100% - 28px)}.hero{padding:48px 0 36px}.detail{display:block;padding:20px}.view{display:inline-block;margin-top:12px}.duo{grid-template-columns:1fr}.collection{padding-bottom:48px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#work">Skip to work</a>
+<header><nav class="wrap" aria-label="Main navigation"><span class="brand">Aliefe Doğan / Design</span><a href="/">Software portfolio ↗</a></nav></header>
+<main class="wrap">
+<section class="hero" aria-labelledby="intro">
+<p class="kicker">Selected work / 2026</p>
+<h1 id="intro">Design for <em>clearer</em> experiences.</h1>
+<p class="intro">A small collection of personal design projects exploring visual systems, readable information hierarchy and practical interface flows across web and mobile.</p>
+<p class="notice">Original, AI-assisted personal concepts. These are fictional demonstrations, not commissioned client work or live production services. All sample listings, appointments and security metrics shown are illustrative.</p>
+</section>
+<section class="collection" id="work" aria-labelledby="work-title">
+<div class="section-head"><h2 id="work-title">Selected concepts</h2><span class="index">01—03 / 2026</span></div>
+<article aria-labelledby="evra">
+<figure><a href="assets/evra.png"><img src="assets/evra.png" width="1280" height="720" alt="Evra fictional real estate website concept, showing desktop and narrow mobile layouts with forest-green branding, a botanical architectural illustration and property filters."></a></figure>
+<div class="detail"><div><span class="index">01 / Responsive web</span><h3 id="evra">Evra</h3><p>Real-estate discovery concept with a calm editorial visual identity, property filtering and listing details. Desktop and mobile layouts, using original architectural illustrations and fictional listings.</p><span class="tag">Web UI · responsive layout · visual identity</span></div><a class="view" href="assets/evra.png">View full image</a></div>
+</article>
+<div class="duo">
+<article aria-labelledby="rota">
+<figure><a href="assets/rota.png"><img src="assets/rota.png" width="1440" height="1072" loading="lazy" alt="Rota mobile interface concept showing appointment date and time selection alongside the confirmation screen, with a teal and cream palette and call-to-action buttons."></a></figure>
+<div class="detail"><span class="index">02 / Mobile UI/UX</span><h3 id="rota">Rota</h3><p>Two-screen appointment concept from selecting a date and time to confirming a fictional booking. A consistent color palette, spacing, and clear primary action.</p><span class="tag">Mobile UI · user flow · design system</span><a class="view" href="assets/rota.png">View full image</a></div>
+</article>
+<article aria-labelledby="sable">
+<figure><a href="assets/sablewatch.png"><img src="assets/sablewatch.png" width="1440" height="1456" loading="lazy" alt="Sablewatch fictional security dashboard in a dark navy theme, featuring illustrative posture score, status cards, trend charts and a priority signals table."></a></figure>
+<div class="detail"><span class="index">03 / Dashboard</span><h3 id="sable">Sablewatch</h3><p>Cybersecurity dashboard concept exploring dense information hierarchy, visual status cues, charts and prioritization. Synthetic data only; no live monitoring or security services.</p><span class="tag">Dashboard UI · data visualization · visual hierarchy</span><a class="view" href="assets/sablewatch.png">View full image</a></div>
+</article>
+</div>
+</section>
+</main>
+<footer><div class="wrap">Aliefe Doğan · Personal design portfolio · Original AI-assisted concepts. No third-party scripts or tracking.</div></footer>
+</body>
+</html>
