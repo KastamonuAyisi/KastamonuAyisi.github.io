@@ -33,6 +33,8 @@ article{background:var(--white);border:1px solid var(--line);overflow:hidden;bor
 figure{margin:0;min-width:0}
 figure img{display:block;width:100%;height:auto}
 figure a{display:block}
+figure>a:focus-visible{outline:3px solid #fff;outline-offset:-4px}
+figure>a:focus-visible img{outline:3px solid #0e594b;outline-offset:-8px}
 .detail{padding:28px;display:flex;gap:22px;align-items:flex-start;justify-content:space-between}
 .detail h3{font-size:clamp(1.6rem,4vw,2.65rem);letter-spacing:-.065em;line-height:1.1;margin:7px 0 12px}
 .detail p{color:var(--quiet);max-width:670px}
@@ -61,7 +63,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--quiet);f
 <p class="kicker">Selected work / 2026</p>
 <h1 id="intro">Design for <em>clearer</em> experiences.</h1>
 <p class="intro">A small collection of personal design projects exploring visual systems, readable information hierarchy and practical interface flows across web and mobile, alongside graphic design for social campaigns.</p>
-<p class="notice">Original, AI-assisted personal concepts. These are fictional demonstrations, not commissioned client work or live production services. All sample listings, appointments and security metrics shown are illustrative.</p>
+<p class="notice">The four selected concepts are original, AI-assisted fictional demonstrations, not commissioned client work or live production services. All sample listings, appointments and security metrics shown are illustrative.</p>
 </section>
 <section class="collection" id="work" aria-labelledby="work-title">
 <div class="section-head"><h2 id="work-title">Selected concepts</h2><span class="index">04 concepts / 2026</span></div>
@@ -87,6 +89,33 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--quiet);f
 <div class="detail"><span class="index">03 / Dashboard</span><h3 id="sable">Sablewatch</h3><p>Cybersecurity dashboard concept exploring dense information hierarchy, visual status cues, charts and prioritization. Synthetic data only; no live monitoring or security services.</p><span class="tag">Dashboard UI · data visualization · visual hierarchy</span><a class="view" href="assets/sablewatch.png">View full image</a></div>
 </article>
 </div>
+</section>
+<section class="collection" id="contributions" aria-labelledby="contributions-title">
+<div class="section-head"><h2 id="contributions-title">Open-source design tools</h2><span class="index">09 merged contributions / 2026</span></div>
+<article aria-labelledby="figcraft-contributions">
+<div class="detail"><div><span class="index">FigCraft / AI-assisted open-source contributions</span><h3 id="figcraft-contributions">Design workflow &amp; localization</h3><p>Six contributions accepted into FigCraft, an open-source design editor. These are community contributions, separate from the fictional design concepts above.</p>
+<ul>
+<li><a href="https://github.com/storytold/figcraft/pull/4148">Watchface resource ZIP export (#4148)</a> — Local export of a 466 × 466, 24-hour digital watchface reference with separate ACTIVE and AOD PNG resources and a manifest. This is not HWT or an installable device package.</li>
+<li><a href="https://github.com/storytold/figcraft/pull/4295">Turkish interface localization (#4295)</a> — Twelve preferences and GIF/paste messages translated into Turkish, preserving existing interpolation placeholders.</li>
+<li><a href="https://github.com/storytold/figcraft/pull/4294">Editable digital time-cell suggestions (#4294)</a> — Optional suggestions for ACTIVE/AOD frame bounds with editable preview and explicit Apply; manual input and source remain intact.</li>
+<li><a href="https://github.com/storytold/figcraft/pull/4321">Deterministic preview playback clock (#4321)</a> — Engine groundwork for play/pause, checked time seeking, day rollover, and 1×/60×/3600× speed modes. No visible preview panel or watch installation claim.</li>
+<li><a href="https://github.com/storytold/figcraft/pull/4316">Portrait digital snapshot groundwork (#4316)</a> — Explicit 408 × 480 snapshot validation with rectangular containment, while retaining the round-frame API. Engine support only; not a portrait resource ZIP or device export.</li>
+<li><a href="https://github.com/storytold/figcraft/pull/4318">AOD source bounds validation (#4318)</a> — Refuses unreadable source-frame bounds before copied layers are pruned or renamed, with a native regression using a recording test host.</li>
+</ul><span class="tag">Design tools · workflow · localization</span></div></div>
+</article>
+<article aria-labelledby="vectorcraft-contributions">
+<div class="detail"><div><span class="index">VectorCraft / AI-assisted open-source contributions</span><h3 id="vectorcraft-contributions">Precise units &amp; layer naming</h3><p>Two community contributions accepted into VectorCraft, a vector design editor.</p>
+<ul>
+<li><a href="https://github.com/storytold/vectorcraft/pull/16086">Compact pica measurements (#16086)</a> — Explicitly positive compact pica values such as +2p6 now resolve to 30 pt; regression cases cover Points, Picas and Millimeters.</li>
+<li><a href="https://github.com/storytold/vectorcraft/pull/16097">XML ID validation (#16097)</a> — Rejects invalid leading or trailing whitespace in layer XML IDs and keeps the dialog open for correction.</li>
+</ul><span class="tag">Typography units · layer naming · error handling</span></div></div>
+</article>
+<article aria-labelledby="photocraft-contributions">
+<div class="detail"><div><span class="index">PhotoCraft / AI-assisted open-source contribution</span><h3 id="photocraft-contributions">Color analysis accuracy</h3><p>One community contribution accepted into PhotoCraft, a photo editing tool.</p>
+<ul>
+<li><a href="https://github.com/storytold/photocraft/pull/34861">Near-black vectorscope chroma (#34861)</a> — Retains hue and saturation for genuinely chromatic near-black samples instead of mapping them to the neutral bin.</li>
+</ul><span class="tag">Color analysis · vectorscope · regression coverage</span></div></div>
+</article>
 </section>
 </main>
 <footer><div class="wrap">Aliefe Doğan · Personal design portfolio · Original AI-assisted concepts. No third-party scripts or tracking.</div></footer>
