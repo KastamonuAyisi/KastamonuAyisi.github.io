@@ -89,13 +89,26 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--quiet);f
 </div>
 </section>
 <section class="collection" id="contributions" aria-labelledby="contributions-title">
-<div class="section-head"><h2 id="contributions-title">Open-source design tools</h2><span class="index">02 merged contributions / 2026</span></div>
+<div class="section-head"><h2 id="contributions-title">Open-source design tools</h2><span class="index">05 merged contributions / 2026</span></div>
 <article aria-labelledby="figcraft-contributions">
 <div class="detail"><div><span class="index">FigCraft / AI-assisted open-source contributions</span><h3 id="figcraft-contributions">Design workflow &amp; localization</h3><p>Two contributions accepted into FigCraft, an open-source design editor. These are community contributions, separate from the fictional design concepts above.</p>
 <ul>
 <li><a href="https://github.com/storytold/figcraft/pull/4148">Watchface resource ZIP export (#4148)</a> — Local export of a 466 × 466, 24-hour digital watchface reference with separate ACTIVE and AOD PNG resources and a manifest. This is not HWT or an installable device package.</li>
 <li><a href="https://github.com/storytold/figcraft/pull/4295">Turkish interface localization (#4295)</a> — Twelve preferences and GIF/paste messages translated into Turkish, preserving existing interpolation placeholders.</li>
 </ul><span class="tag">Design tools · workflow · localization</span></div></div>
+</article>
+<article aria-labelledby="vectorcraft-contributions">
+<div class="detail"><div><span class="index">VectorCraft / AI-assisted open-source contributions</span><h3 id="vectorcraft-contributions">Precise units &amp; layer naming</h3><p>Two community contributions accepted into VectorCraft, a vector design editor.</p>
+<ul>
+<li><a href="https://github.com/storytold/vectorcraft/pull/16086">Compact pica measurements (#16086)</a> — Explicitly positive compact pica values such as +2p6 now resolve to 30 pt; regression cases cover Points, Picas and Millimeters.</li>
+<li><a href="https://github.com/storytold/vectorcraft/pull/16097">XML ID validation (#16097)</a> — Rejects invalid leading or trailing whitespace in layer XML IDs and keeps the dialog open for correction.</li>
+</ul><span class="tag">Typography units · layer naming · error handling</span></div></div>
+</article>
+<article aria-labelledby="photocraft-contributions">
+<div class="detail"><div><span class="index">PhotoCraft / AI-assisted open-source contribution</span><h3 id="photocraft-contributions">Color analysis accuracy</h3><p>One community contribution accepted into PhotoCraft, a photo editing tool.</p>
+<ul>
+<li><a href="https://github.com/storytold/photocraft/pull/34861">Near-black vectorscope chroma (#34861)</a> — Retains hue and saturation for genuinely chromatic near-black samples instead of mapping them to the neutral bin.</li>
+</ul><span class="tag">Color analysis · vectorscope · regression coverage</span></div></div>
 </article>
 </section>
 </main>
